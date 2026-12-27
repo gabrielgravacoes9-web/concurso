@@ -122,8 +122,10 @@ async function vote(id) {
   } catch (e) { status(e.message); }
   finally { busy = false; }
 }
-let selectedFile;
+let selectedFile, selectionVersion = 0, scanState = 'idle';
 $('file').addEventListener('change', async () => {
+  const version = ++selectionVersion;
+  scanState = 'idle'; $('scanStatus').textContent = '';
   selectedFile = null; imageData = ''; $('preview').hidden = true;
   const file = $('file').files[0];
   if (!file) return;
@@ -132,6 +134,7 @@ $('file').addEventListener('change', async () => {
   }
   try {
     const bitmap = await createImageBitmap(file);
+    if (version !== selectionVersion) { bitmap.close(); return; }
     const scale = Math.min(1, 768 / Math.max(bitmap.width, bitmap.height));
     const canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(bitmap.width*scale));
@@ -141,6 +144,19 @@ $('file').addEventListener('change', async () => {
     if (png.length > 1400000) throw new Error('Imagem muito detalhada. Reduza a resolução.');
     imageData = png; selectedFile = file;
     $('preview').src = png; $('preview').hidden = false; status('');
+    scanState = 'loading';
+    $('scanStatus').textContent = 'Triagem automática em segundo plano. Você já pode enviar.';
+    const scanImage = new Image();
+    scanImage.src = png;
+    scanImage.decode().then(() => moderate(scanImage)).then(flagged => {
+      if (version !== selectionVersion) return;
+      scanState = flagged ? 'flagged' : 'clear';
+      $('scanStatus').textContent = flagged ? 'Imagem sinalizada pela triagem. Escolha outra criação.' : 'Triagem concluída.';
+    }).catch(() => {
+      if (version !== selectionVersion) return;
+      scanState = 'unavailable';
+      $('scanStatus').textContent = 'Triagem indisponível. Você pode enviar para revisão manual.';
+    });
   } catch (e) { status(e.message || 'Imagem inválida.'); }
 });
 async function moderate(img) {
@@ -163,11 +179,8 @@ $('entryForm').addEventListener('submit', async event => {
   if (!name) { status('Informe um nome.'); return; }
   busy = true; $('submit').disabled = true;
   try {
-    status('Analisando a imagem…');
-    let flagged;
-    try { flagged = await moderate($('preview')); }
-    catch { throw new Error('O filtro não carregou. Verifique sua conexão e tente novamente.'); }
-    if (flagged) throw new Error('A triagem sinalizou a imagem. Escolha outra criação adequada ao concurso.');
+    if (scanState === 'flagged') throw new Error('A triagem sinalizou a imagem. Escolha outra criação adequada ao concurso.');
+    status('Enviando…');
     if (shared) {
       await rpc('texture_submit', { p_name: name, p_image: imageData }, await login());
     } else {
@@ -176,7 +189,9 @@ $('entryForm').addEventListener('submit', async event => {
       d.entries.push({ id: crypto.randomUUID(), name, image: imageData, votes: 0, order: Date.now() });
       saveLocal(d);
     }
+    ++selectionVersion;
     $('entryForm').reset(); $('preview').hidden = true; selectedFile = null; imageData = '';
+    scanState = 'idle'; $('scanStatus').textContent = '';
     status(shared ? 'Enviado! Aguarde a aprovação do organizador.' : 'Criação adicionada à demonstração local.');
     await refresh();
   } catch (e) { status(e.message); }

@@ -20,7 +20,7 @@ Abra `index.html` em um navegador. Sem configuração, o site funciona em modo d
 
 ## Aprovar desenhos
 
-O filtro NSFWJS faz uma triagem automática no navegador antes do envio. Ele pode falhar, especialmente com desenhos estilizados, e pode ser contornado. Por isso, no modo compartilhado, toda inscrição começa pendente. O organizador precisa revisar e aprovar cada imagem no Supabase antes de ela aparecer na galeria.
+O filtro NSFWJS inicia a triagem em segundo plano quando a imagem é escolhida. O envio não espera o carregamento do filtro. Se a triagem já tiver sinalizado a imagem, o envio é interrompido. Se ainda estiver carregando ou falhar, o envio pode continuar. No modo compartilhado, toda inscrição começa pendente e o organizador precisa revisar e aprovar cada imagem no Supabase antes de ela aparecer na galeria. A triagem pode falhar, especialmente com desenhos estilizados, e pode ser contornada.
 
 No Table Editor, abra `texture_entries`. A coluna `image` contém uma imagem em data URL. Para visualizá-la sem publicar o conteúdo, copie a célula e cole na ferramenta local `revisar.html`, abrindo esse arquivo no navegador. Após revisar, altere `approved` para true na linha correspondente. Para rejeitar, mantenha false ou exclua a inscrição. Faça a revisão antes do encerramento para que os participantes tenham tempo de votar.
 
@@ -28,5 +28,5 @@ No Table Editor, abra `texture_entries`. A coluna `image` contém uma imagem em 
 
 - Uma inscrição e um voto por sessão anônima no modo compartilhado. Limpar os dados do navegador ou usar outro dispositivo pode criar uma nova sessão. Para um concurso com prêmio, use identificação de participantes e medidas adicionais contra votos duplicados.
 - O servidor define o prazo e impede inscrições e votos após o encerramento. A página muda para fundo preto e mostra o vencedor. Em empate, vence a inscrição mais antiga. Sem votos, não há vencedor.
-- O filtro usa bibliotecas externas carregadas pela internet. Se não carregar, o envio é interrompido. A aprovação humana continua necessária no modo compartilhado.
+- O filtro usa bibliotecas externas carregadas pela internet. Se não carregar, o envio continua e a aprovação humana continua necessária no modo compartilhado.
 - O site mostra imagens da textura aplicada ao personagem. Ele não edita arquivos 3D nem gera mapas UV. Disponibilize seu arquivo UV separadamente se precisar dele.
