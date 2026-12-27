@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concurso de Texturas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="main">
+    <header><span class="eyebrow">GALERIA • CONCURSO</span><h1>Concurso de Texturas</h1>
+      <p>Crie uma textura para o personagem e participe da votação.</p>
+      <div class="timer"><span>Tempo restante</span><strong id="clock">—</strong></div>
+      <p id="mode" class="muted"></p>
+    </header>
+    <section class="hero">
+      <div><span class="eyebrow">MODELO BASE</span><h2>Personagem do concurso</h2>
+        <p>Baixe as referências de frente e verso para criar sua versão. Envie uma imagem da textura aplicada ao modelo para participar.</p>
+      </div>
+      <div class="references">
+        <figure>
+          <img src="modelo-frente.png" alt="Personagem visto de frente">
+          <figcaption><strong>Frente</strong> <a href="modelo-frente.png" download>Baixar imagem</a></figcaption>
+        </figure>
+        <figure>
+          <img src="modelo-verso.png" alt="Personagem visto de costas">
+          <figcaption><strong>Verso</strong> <a href="modelo-verso.png" download>Baixar imagem</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>Participar</h2>
+      <form id="entryForm">
+        <label>Nome da criação <input id="name" required maxlength="60" placeholder="Ex.: Guardião azul"></label>
+        <label>Imagem da criação <input id="file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+        <img id="preview" hidden alt="Prévia da criação">
+        <p class="muted">PNG, JPEG ou WebP, até 5 MB. As imagens passam por triagem e aprovação.</p>
+        <button id="submit" type="submit">Enviar criação</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section><h2>Galeria e votação</h2><p class="muted">Cada sessão de visitante pode votar em uma criação.</p>
+      <div id="gallery" class="grid"></div>
+    </section>
+  </main>
+  <div id="result" hidden><div class="winner"><span class="eyebrow">CONCURSO ENCERRADO</span>
+    <h1 id="winnerTitle">Resultado</h1><img id="winnerImage" hidden alt="Criação vencedora"><p id="winnerVotes"></p></div></div>
+</body>
+</html>

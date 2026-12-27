@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisar inscrição</title>
+<body style="font:16px system-ui;max-width:750px;margin:30px auto;padding:16px">
+<h1>Revisar inscrição localmente</h1>
+<p>Cole a data URL da coluna image do Supabase para visualizar a criação.</p>
+<textarea id="data" rows="5" style="width:100%"></textarea>
+<button id="show">Visualizar</button><p id="msg"></p>
+<img id="pic" alt="Imagem para revisão" style="max-width:100%;max-height:65vh">
+<script>
+document.getElementById('show').onclick = () => {
+  const value = document.getElementById('data').value.trim();
+  const pic = document.getElementById('pic');
+  if (!/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) {
+    pic.removeAttribute('src'); document.getElementById('msg').textContent = 'Data URL inválida.'; return;
+  }
+  pic.src = value; document.getElementById('msg').textContent = '';
+};
+</script></body></html>

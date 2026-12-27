@@ -1,0 +1,20 @@
+:root{color-scheme:dark;--bg:#10121b;--panel:#1a1e2c;--text:#f2f3fa;--muted:#aab2c8;--accent:#a8a0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:32px 20px 70px}header{text-align:center;padding:30px 0}
+h1{font-size:clamp(2.3rem,6vw,4.5rem);line-height:1.08;margin:12px 0}h2{margin:8px 0 14px;font-size:1.8rem}
+.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.17em;color:var(--accent)}
+.muted{color:var(--muted);font-size:.9rem}.timer{display:inline-flex;flex-direction:column;background:#25283c;border:1px solid #41465f;border-radius:16px;padding:12px 30px}
+.timer strong{font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+section{margin:20px 0;padding:24px;background:var(--panel);border:1px solid #30364a;border-radius:20px}
+.hero{display:grid;gap:16px}.hero img{width:100%;height:390px;object-fit:contain;background:#171a22;border-radius:15px}
+.references{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.references figure{margin:0;min-width:0}.references figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0}
+label{display:block;margin:12px 0;font-weight:600}input{display:block;width:100%;margin-top:6px;padding:11px;background:#10121b;border:1px solid #454b61;border-radius:9px;color:inherit}
+button,a{font:inherit;font-weight:700}button{border:0;border-radius:10px;padding:10px 18px;background:var(--accent);color:#141326;cursor:pointer}button:disabled{opacity:.5;cursor:default}
+a{color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#242838;padding:12px;border-radius:14px;overflow-wrap:anywhere}.card img,#preview{width:100%;max-height:280px;object-fit:contain;border-radius:10px;background:#121521}
+.card h3{margin:8px 0}.card p{margin:6px 0}.card button{width:100%}
+#status{color:#c9c3ff}#result{min-height:100vh;background:#000;display:grid;place-items:center;text-align:center;padding:24px}
+.winner{max-width:850px}.winner img{max-width:100%;max-height:65vh;border-radius:14px;object-fit:contain}
+[hidden]{display:none!important}@media(max-width:620px){.hero{grid-template-columns:1fr}section{padding:16px}}
+@media(max-width:620px){.hero img{height:240px}.references{gap:8px}.references figcaption{font-size:.85rem}}
